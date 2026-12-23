@@ -1,0 +1,17 @@
+[package]
+name = "every-word"
+version = "1.0.0"
+edition = "2021"
+description = "Every word is a world: a native, dependency-free planet generator"
+
+# No dependencies on purpose: nothing to download, and the build takes seconds.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
